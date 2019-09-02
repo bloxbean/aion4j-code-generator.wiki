@@ -8,4 +8,31 @@ The aion4j test support code generation capability has been integrated with aion
 
 ## Configuration
 - Change aion4j maven plugin version to 0.8.0-beta1
+- Add "generate-test-support" goal to aion4j-maven-plugin section of pom.xml
+   This will include test-support code generation step as part of build. By doing this the Test support code should be automatically generated during maven build. 
+
+- Now when you run ```mvn clean install```, the aion4j maven plugin reads contract's abi file and generates Test support helper class.
+
+- Add the following plugin to point the IDE to include the generated source class to IDE's source path.
+```
+ <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>build-helper-maven-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <phase>generate-test-sources</phase>
+                        <goals>
+                            <goal>add-source</goal>
+                        </goals>
+                        <configuration>
+                            <sources>
+                                <source>${project.build.directory}/generated-sources/aion4j-test-support</source>
+                            </sources>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+```
+
+
 
