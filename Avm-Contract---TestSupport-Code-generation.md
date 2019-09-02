@@ -37,4 +37,7 @@ The aion4j test support code generation capability has been integrated with aion
 - By default, the generated-test-support specific classes are generated under aion4j-test-support folder under generate-test-sources.
 - Now run ```mvn clean install``` to build and generate test-support-class. If your contract name is com.test.HelloAvm, the code generator generates com.test.HelloAvmTestImpl class under generate-test-sources folder.
 
+- Use test support class directly in test cases.
+
+
 
