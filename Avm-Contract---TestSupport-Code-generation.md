@@ -2,7 +2,7 @@
 This wiki explains about the Avm Test support code generation module. 
 Avm library provides AvmRule api which can be used in JUnit test cases for a Java Smart Contract. AvmRule provides api to deploy, call contract methods from a test class. As AvmRule is a generic api, currently developer has to write some boilerplate code for each test cases.
 
-Aion4j Test Support module helps to generate some contract specific helper classes which can be used in the contract test class directly. It internally uses AvmRule and provides a contract specific api which is generated from the contract's abi file.
+Aion4j Test Support module helps to generate some contract specific helper classes which can be used in the contract test class directly. It internally uses AvmRule and provides a contract specific api which is generated from the contract's abi file. The generated class contains a method for each contract method. These generated methods can be used to call the contract methods in a type-safe way. Similarly, it also generates a deploy method with deployment arguments.
 
 The aion4j test support code generation capability has been integrated with aion4j maven plugin to provide code generation capability as part of build cycle. The code generation for Test Support is supported in Aion4j maven plugin 0.8.0-beta2 and later.
 
@@ -71,8 +71,8 @@ A sample contract using Aion4j Test support : https://github.com/satran004/avm-s
 ```
 **Note:** In the above sample, HelloAvmTestImpl class is auto-generated during build from abi file.
 
-- By default configuration, the Avm test support class is generated under target/generate-test-source/... folder. So that it gets generated during every build.
-- But if you want to generate this file once and keep it somewhere under source folder, you can add the following configuration under aion4j-maven-plugin section in pom.xml. Then 
+- By default, the Avm test support class is generated under target/generate-test-source/... folder. So that it gets generated during every build.
+- But if you want to generate this file somewhere under source folder, you can add the following configuration under aion4j-maven-plugin section in pom.xml. Then 
 ```
 <generatedTestSupportSourceDir>${project.basedir}/src/main/java/com/test</generatedTestSupportSourceDir>
 ```
