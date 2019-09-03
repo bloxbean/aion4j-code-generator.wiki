@@ -17,7 +17,7 @@ A sample contract using Aion4j Test support : https://github.com/satran004/avm-s
 
 - Add the following plugin under <plugins> section to point the IDE to include the generated source class to IDE's source path.
 ```
- <plugin>
+            <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>build-helper-maven-plugin</artifactId>
                 <executions>
