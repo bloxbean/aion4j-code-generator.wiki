@@ -31,6 +31,10 @@ This wiki explains about the javascript client side code generation support for 
 ## Code Generation
 - Build the project ```mvn clean package```
 - The build process generates javascript client code under ```target/generated-sources/aion4j-js-client``` folder and also creates a zip archive ```<artifactid>-js-client-<version>.zip``` under ```target``` folder.
+- The following files are generated
+*contract-deploy.js.     - To deploy an avm contract jar
+*contract-deploy-abi.js  - To deploy contract using higher level avm javscript api
+
 
 ## How to use
 - Extract the ```*js-client-<version>.zip``` to a folder. This will create a js-client folder with all generated javascript files.
