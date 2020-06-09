@@ -28,7 +28,7 @@ A sample contract using Aion4j Test support : https://github.com/satran004/avm-s
                         </goals>
                         <configuration>
                             <sources>
-                                <source>${project.build.directory}/generated-sources/aion4j-test-support</source>
+                                <source>${project.build.directory}/generated-test-sources/aion4j-test-support</source>
                             </sources>
                         </configuration>
                     </execution>
